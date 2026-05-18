@@ -150,6 +150,19 @@
         <div id="food-recommend"></div>
       </div>
 
+      <!-- ส่งต่อ AI -->
+      <div class="card ai-card">
+        <h2>ถาม AI ต่อได้เลย</h2>
+        <p class="card-desc">ข้อมูลของคุณถูกสรุปเป็น prompt พร้อมใช้งาน — เปิดใน AI ที่ชอบได้เลย</p>
+        <div class="prompt-box" id="prompt-box"></div>
+        <div class="ai-buttons">
+          <button class="ai-btn claude-btn" onclick="openAI('claude')">เปิดใน Claude</button>
+          <button class="ai-btn chatgpt-btn" onclick="openAI('chatgpt')">เปิดใน ChatGPT</button>
+          <button class="ai-btn copy-btn" onclick="copyPrompt()">Copy Prompt</button>
+        </div>
+        <div id="copy-confirm" class="copy-confirm" style="display:none;">คัดลอกแล้ว!</div>
+      </div>
+
     </div>
   </div>
 

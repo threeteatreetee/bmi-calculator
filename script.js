@@ -56,6 +56,8 @@ function calculate() {
   if (!isNaN(sleep)) renderSleep(sleep, sleepRec, age);
   renderMicros(micros);
   renderFood(goal);
+  renderPrompt({ gender, age, height, weight, activity, goal, sleep, sleepRec,
+    bmi, tdee, cal, proteinG, carbG, fatG });
 
   document.getElementById('results').style.display = 'block';
   document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
@@ -249,4 +251,78 @@ function getBMIBadge(bmi) {
   if (bmi < 25)   return '<span class="bmi-badge" style="background:#f0fff4;color:#276749">ปกติ (Normal)</span>';
   if (bmi < 30)   return '<span class="bmi-badge" style="background:#fffaf0;color:#c05621">น้ำหนักเกิน (Overweight)</span>';
   return '<span class="bmi-badge" style="background:#fff5f5;color:#c53030">อ้วน (Obese)</span>';
+}
+
+function getBMIText(bmi) {
+  if (bmi < 18.5) return 'ผอม (Underweight)';
+  if (bmi < 25)   return 'ปกติ (Normal)';
+  if (bmi < 30)   return 'น้ำหนักเกิน (Overweight)';
+  return 'อ้วน (Obese)';
+}
+
+function getGoalText(goal) {
+  return { lose: 'ลดไขมัน', maintain: 'รักษาน้ำหนัก', gain: 'เพิ่มกล้ามเนื้อ' }[goal];
+}
+
+function getActivityText(activity) {
+  const map = {
+    '1.2': 'ไม่ค่อยออกกำลังกาย', '1.375': 'ออกกำลังกายเบา 1-3 วัน/สัปดาห์',
+    '1.55': 'ออกกำลังกายปานกลาง 3-5 วัน/สัปดาห์',
+    '1.725': 'ออกกำลังกายหนัก 6-7 วัน/สัปดาห์', '1.9': 'นักกีฬา/งานหนักมาก',
+  };
+  return map[String(activity)] || '';
+}
+
+function buildPrompt({ gender, age, height, weight, activity, goal, sleep, sleepRec,
+    bmi, tdee, cal, proteinG, carbG, fatG }) {
+  const sleepLine = !isNaN(sleep)
+    ? `- การนอน: ${sleep} ชม./คืน (แนะนำ ${sleepRec.min}–${sleepRec.max} ชม. สำหรับอายุนี้)`
+    : '';
+
+  return `ข้อมูลสุขภาพของฉัน (คำนวณโดย BMI/TDEE Calculator):
+
+ข้อมูลพื้นฐาน:
+- เพศ: ${gender === 'male' ? 'ชาย' : 'หญิง'}
+- อายุ: ${age} ปี
+- น้ำหนัก: ${weight} กก. | ส่วนสูง: ${height} ซม.
+- ระดับกิจกรรม: ${getActivityText(activity)}
+${sleepLine}
+
+ผลการวิเคราะห์:
+- BMI: ${bmi.toFixed(1)} (${getBMIText(bmi)})
+- TDEE: ${Math.round(tdee)} kcal/วัน
+- เป้าหมายแคลอรี (${getGoalText(goal)}): ${Math.round(cal)} kcal/วัน
+
+เป้าหมาย Macronutrients ต่อวัน:
+- โปรตีน: ${proteinG}g
+- คาร์โบไฮเดรต: ${carbG}g
+- ไขมัน: ${fatG}g
+
+เป้าหมายสุขภาพ: ${getGoalText(goal)}
+
+โปรดแนะนำแผนอาหารไทย 3 มื้อสำหรับ 1 วัน ที่เหมาะสมกับข้อมูลข้างต้น พร้อมระบุปริมาณโดยประมาณและเหตุผลที่เลือกอาหารนั้น`;
+}
+
+let _currentPrompt = '';
+
+function renderPrompt(data) {
+  _currentPrompt = buildPrompt(data);
+  document.getElementById('prompt-box').textContent = _currentPrompt;
+}
+
+function openAI(service) {
+  const encoded = encodeURIComponent(_currentPrompt);
+  const urls = {
+    claude:  `https://claude.ai/new?q=${encoded}`,
+    chatgpt: `https://chatgpt.com/?q=${encoded}`,
+  };
+  window.open(urls[service], '_blank');
+}
+
+function copyPrompt() {
+  navigator.clipboard.writeText(_currentPrompt).then(() => {
+    const el = document.getElementById('copy-confirm');
+    el.style.display = 'block';
+    setTimeout(() => { el.style.display = 'none'; }, 2000);
+  });
 }
