@@ -9,24 +9,32 @@ body {
   background: #f0f4f8;
   color: #2d3748;
   min-height: 100vh;
-  padding: 2rem 1rem;
+  padding: 2rem 1rem 4rem;
 }
 
 .container {
-  max-width: 600px;
+  max-width: 680px;
   margin: 0 auto;
 }
 
 h1 {
   text-align: center;
   font-size: 1.8rem;
-  margin-bottom: 1.5rem;
   color: #2b6cb0;
+  margin-bottom: 0.3rem;
+}
+
+.subtitle {
+  text-align: center;
+  color: #718096;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
 }
 
 h2 {
-  font-size: 1.1rem;
-  margin-bottom: 1.2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
   color: #2d3748;
 }
 
@@ -34,17 +42,31 @@ h2 {
   background: #fff;
   border-radius: 16px;
   padding: 1.5rem;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-  margin-bottom: 1.2rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  margin-bottom: 1rem;
+}
+
+.card-desc {
+  font-size: 0.85rem;
+  color: #718096;
+  margin-bottom: 1rem;
+}
+
+.form-row { margin-bottom: 0; }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
 }
 
 .form-group {
-  margin-bottom: 1.1rem;
+  margin-bottom: 1rem;
 }
 
 label {
   display: block;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   margin-bottom: 0.4rem;
   color: #4a5568;
@@ -57,8 +79,8 @@ select {
   border: 1.5px solid #cbd5e0;
   border-radius: 8px;
   font-size: 1rem;
-  transition: border-color 0.2s;
   background: #f7fafc;
+  transition: border-color 0.2s;
 }
 
 input[type="number"]:focus,
@@ -71,6 +93,7 @@ select:focus {
 .radio-group {
   display: flex;
   gap: 1.5rem;
+  padding-top: 0.3rem;
 }
 
 .radio-label {
@@ -81,122 +104,238 @@ select:focus {
   cursor: pointer;
 }
 
+/* Goal selector */
+.goal-select {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.goal-option input {
+  display: none;
+}
+
+.goal-box {
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.9rem 0.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #f7fafc;
+}
+
+.goal-option input:checked + .goal-box {
+  border-color: #2b6cb0;
+  background: #ebf8ff;
+}
+
+.goal-icon { font-size: 1.5rem; margin-bottom: 0.3rem; }
+.goal-title { font-size: 0.85rem; font-weight: 700; color: #2d3748; }
+.goal-desc { font-size: 0.72rem; color: #718096; margin-top: 0.2rem; }
+
 button {
   width: 100%;
-  padding: 0.8rem;
+  padding: 0.85rem;
   background: #2b6cb0;
   color: #fff;
   border: none;
   border-radius: 10px;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s, transform 0.1s;
+  transition: background 0.2s;
   margin-top: 0.5rem;
 }
 
-button:hover {
-  background: #2c5282;
-}
+button:hover { background: #2c5282; }
 
-button:active {
-  transform: scale(0.98);
-}
-
-.results {
+/* Result row */
+.result-row {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 1rem;
+  margin-bottom: 1rem;
 }
 
 .result-card {
   background: #fff;
   border-radius: 16px;
-  padding: 1.2rem 1rem;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  padding: 1.2rem 0.8rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
   text-align: center;
 }
 
 .result-label {
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.4rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  margin-bottom: 0.4rem;
 }
 
 .result-value {
-  font-size: 2rem;
+  font-size: 1.8rem;
   font-weight: 800;
   line-height: 1.1;
 }
 
 .result-sub {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: #718096;
   margin-top: 0.4rem;
 }
 
-.bmi-card .result-label { color: #6b46c1; }
+.bmi-card .result-label,
 .bmi-card .result-value { color: #6b46c1; }
 
-.bmr-card .result-label { color: #2b6cb0; }
+.bmr-card .result-label,
 .bmr-card .result-value { color: #2b6cb0; }
 
-.tdee-card .result-label { color: #276749; }
+.tdee-card .result-label,
 .tdee-card .result-value { color: #276749; }
 
-.goal-card {
-  grid-column: 1 / -1;
+/* Calorie target */
+.calorie-target {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
-.goal-grid {
+.cal-pill {
+  border-radius: 12px;
+  padding: 0.8rem 1.2rem;
+  text-align: center;
+  flex: 1;
+  min-width: 140px;
+}
+
+.cal-pill.active {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.cal-num { font-size: 1.5rem; font-weight: 800; }
+.cal-label { font-size: 0.75rem; font-weight: 600; margin-top: 0.2rem; }
+.cal-sub { font-size: 0.68rem; opacity: 0.8; }
+
+.cal-pill.lose { background: #fff5f5; color: #c53030; }
+.cal-pill.maintain { background: #f0fff4; color: #276749; }
+.cal-pill.gain { background: #ebf8ff; color: #2b6cb0; }
+
+/* Macros */
+.macro-grid {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 0.8rem;
+  margin-top: 0.5rem;
 }
 
-.goal-item {
+.macro-item {
   border-radius: 12px;
   padding: 1rem 0.8rem;
   text-align: center;
 }
 
-.goal-label {
-  font-size: 0.8rem;
+.macro-name { font-size: 0.8rem; font-weight: 700; }
+.macro-gram { font-size: 1.4rem; font-weight: 800; }
+.macro-kcal { font-size: 0.72rem; opacity: 0.8; margin-top: 0.2rem; }
+.macro-pct { font-size: 0.72rem; opacity: 0.8; }
+
+.macro-item.protein { background: #fff5f5; color: #c53030; }
+.macro-item.carb { background: #fffaf0; color: #c05621; }
+.macro-item.fat { background: #f0fff4; color: #276749; }
+
+/* Sleep */
+.sleep-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 12px;
+  margin-bottom: 0.5rem;
+}
+
+.sleep-icon { font-size: 2rem; }
+.sleep-status { font-size: 1rem; font-weight: 700; }
+.sleep-detail { font-size: 0.82rem; margin-top: 0.2rem; color: #4a5568; }
+.sleep-ok { background: #f0fff4; }
+.sleep-warn { background: #fffaf0; }
+.sleep-bad { background: #fff5f5; }
+
+/* Micronutrients */
+.micro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  margin-top: 0.5rem;
+}
+
+.micro-item {
+  background: #f7fafc;
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.micro-name { font-size: 0.85rem; font-weight: 600; }
+.micro-why { font-size: 0.72rem; color: #718096; }
+.micro-amount { font-size: 0.9rem; font-weight: 700; color: #2b6cb0; white-space: nowrap; }
+
+/* Food recommendations */
+.food-section { margin-bottom: 1rem; }
+.food-section:last-child { margin-bottom: 0; }
+.food-section h3 {
+  font-size: 0.9rem;
   font-weight: 700;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.5rem;
+  color: #4a5568;
 }
 
-.goal-value {
-  font-size: 1.5rem;
-  font-weight: 800;
+.food-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 
-.goal-sub {
+.food-tag {
+  background: #ebf8ff;
+  color: #2b6cb0;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.food-tag.protein { background: #fff5f5; color: #c53030; }
+.food-tag.carb { background: #fffaf0; color: #c05621; }
+.food-tag.fat { background: #f0fff4; color: #276749; }
+.food-tag.veg { background: #f0fff4; color: #276749; }
+
+.source-note {
   font-size: 0.7rem;
-  margin-top: 0.2rem;
-  opacity: 0.75;
+  color: #a0aec0;
+  margin-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 0.6rem;
 }
-
-.lose   { background: #fff5f5; color: #c53030; }
-.maintain { background: #f0fff4; color: #276749; }
-.gain   { background: #ebf8ff; color: #2b6cb0; }
 
 .bmi-badge {
   display: inline-block;
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  margin-top: 0.3rem;
 }
 
-@media (max-width: 480px) {
-  .results {
-    grid-template-columns: 1fr;
-  }
-  .goal-grid {
-    grid-template-columns: 1fr;
-  }
+@media (max-width: 500px) {
+  .result-row { grid-template-columns: 1fr; }
+  .macro-grid { grid-template-columns: 1fr; }
+  .micro-grid { grid-template-columns: 1fr; }
+  .goal-select { grid-template-columns: 1fr; }
+  .two-col { grid-template-columns: 1fr; }
 }

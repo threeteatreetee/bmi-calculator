@@ -9,35 +9,45 @@
 <body>
   <div class="container">
     <h1>คำนวณ BMR / TDEE / BMI</h1>
+    <p class="subtitle">วิเคราะห์โภชนาการและการพักผ่อนที่เหมาะสมสำหรับคุณ</p>
 
     <div class="card">
       <h2>ข้อมูลของคุณ</h2>
 
-      <div class="form-group">
-        <label>เพศ</label>
-        <div class="radio-group">
-          <label class="radio-label">
-            <input type="radio" name="gender" value="male" checked /> ชาย
-          </label>
-          <label class="radio-label">
-            <input type="radio" name="gender" value="female" /> หญิง
-          </label>
+      <div class="form-row">
+        <div class="form-group">
+          <label>เพศ</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="gender" value="male" checked /> ชาย
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="gender" value="female" /> หญิง
+            </label>
+          </div>
         </div>
       </div>
 
-      <div class="form-group">
-        <label for="age">อายุ (ปี)</label>
-        <input type="number" id="age" placeholder="เช่น 25" min="1" max="120" />
+      <div class="form-row two-col">
+        <div class="form-group">
+          <label for="age">อายุ (ปี)</label>
+          <input type="number" id="age" placeholder="เช่น 25" min="1" max="120" />
+        </div>
+        <div class="form-group">
+          <label for="sleep">ชั่วโมงนอนต่อคืน</label>
+          <input type="number" id="sleep" placeholder="เช่น 7" min="1" max="24" step="0.5" />
+        </div>
       </div>
 
-      <div class="form-group">
-        <label for="height">ส่วนสูง (ซม.)</label>
-        <input type="number" id="height" placeholder="เช่น 170" min="50" max="250" />
-      </div>
-
-      <div class="form-group">
-        <label for="weight">น้ำหนัก (กก.)</label>
-        <input type="number" id="weight" placeholder="เช่น 65" min="10" max="300" />
+      <div class="form-row two-col">
+        <div class="form-group">
+          <label for="height">ส่วนสูง (ซม.)</label>
+          <input type="number" id="height" placeholder="เช่น 170" min="50" max="250" />
+        </div>
+        <div class="form-group">
+          <label for="weight">น้ำหนัก (กก.)</label>
+          <input type="number" id="weight" placeholder="เช่น 65" min="10" max="300" />
+        </div>
       </div>
 
       <div class="form-group">
@@ -51,48 +61,93 @@
         </select>
       </div>
 
-      <button onclick="calculate()">คำนวณ</button>
+      <div class="form-group">
+        <label>เป้าหมายของคุณ</label>
+        <div class="goal-select">
+          <label class="goal-option" data-value="lose">
+            <input type="radio" name="goal" value="lose" />
+            <div class="goal-box">
+              <div class="goal-icon">🔥</div>
+              <div class="goal-title">ลดไขมัน</div>
+              <div class="goal-desc">ลดน้ำหนัก รักษากล้ามเนื้อ</div>
+            </div>
+          </label>
+          <label class="goal-option" data-value="maintain">
+            <input type="radio" name="goal" value="maintain" checked />
+            <div class="goal-box">
+              <div class="goal-icon">⚖️</div>
+              <div class="goal-title">รักษาน้ำหนัก</div>
+              <div class="goal-desc">สุขภาพดีในระยะยาว</div>
+            </div>
+          </label>
+          <label class="goal-option" data-value="gain">
+            <input type="radio" name="goal" value="gain" />
+            <div class="goal-box">
+              <div class="goal-icon">💪</div>
+              <div class="goal-title">เพิ่มกล้ามเนื้อ</div>
+              <div class="goal-desc">เพิ่มมวลกล้ามเนื้อ</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <button onclick="calculate()">วิเคราะห์</button>
     </div>
 
-    <div class="results" id="results" style="display:none;">
+    <div id="results" style="display:none;">
 
-      <div class="result-card bmi-card">
-        <div class="result-label">BMI</div>
-        <div class="result-value" id="bmi-value">—</div>
-        <div class="result-sub" id="bmi-status">—</div>
-      </div>
-
-      <div class="result-card bmr-card">
-        <div class="result-label">BMR</div>
-        <div class="result-value" id="bmr-value">—</div>
-        <div class="result-sub">แคลอรีที่ร่างกายใช้ขณะพัก</div>
-      </div>
-
-      <div class="result-card tdee-card">
-        <div class="result-label">TDEE</div>
-        <div class="result-value" id="tdee-value">—</div>
-        <div class="result-sub">แคลอรีที่ควรกินต่อวัน</div>
-      </div>
-
-      <div class="card goal-card">
-        <h2>เป้าหมาย (แคลอรีต่อวัน)</h2>
-        <div class="goal-grid">
-          <div class="goal-item lose">
-            <div class="goal-label">ลดน้ำหนัก</div>
-            <div class="goal-value" id="lose-value">—</div>
-            <div class="goal-sub">TDEE − 500 kcal</div>
-          </div>
-          <div class="goal-item maintain">
-            <div class="goal-label">รักษาน้ำหนัก</div>
-            <div class="goal-value" id="maintain-value">—</div>
-            <div class="goal-sub">= TDEE</div>
-          </div>
-          <div class="goal-item gain">
-            <div class="goal-label">เพิ่มน้ำหนัก</div>
-            <div class="goal-value" id="gain-value">—</div>
-            <div class="goal-sub">TDEE + 500 kcal</div>
-          </div>
+      <!-- BMI / BMR / TDEE -->
+      <div class="result-row">
+        <div class="result-card bmi-card">
+          <div class="result-label">BMI</div>
+          <div class="result-value" id="bmi-value">—</div>
+          <div class="result-sub" id="bmi-status"></div>
         </div>
+        <div class="result-card bmr-card">
+          <div class="result-label">BMR</div>
+          <div class="result-value" id="bmr-value">—</div>
+          <div class="result-sub">แคลอรีขณะพัก</div>
+        </div>
+        <div class="result-card tdee-card">
+          <div class="result-label">TDEE</div>
+          <div class="result-value" id="tdee-value">—</div>
+          <div class="result-sub">แคลอรีต่อวัน</div>
+        </div>
+      </div>
+
+      <!-- เป้าหมายแคลอรี -->
+      <div class="card">
+        <h2>เป้าหมายแคลอรีต่อวัน</h2>
+        <div class="calorie-target" id="calorie-target"></div>
+      </div>
+
+      <!-- Macronutrients -->
+      <div class="card">
+        <h2>สัดส่วนสารอาหารหลัก (Macronutrients)</h2>
+        <p class="card-desc" id="macro-desc"></p>
+        <div class="macro-grid" id="macro-grid"></div>
+        <div class="source-note">อ้างอิง: ISSN Position Stand on Protein & Exercise (2017), WHO Macronutrient Guidelines</div>
+      </div>
+
+      <!-- การนอน -->
+      <div class="card" id="sleep-card">
+        <h2>การพักผ่อน</h2>
+        <div id="sleep-result"></div>
+        <div class="source-note">อ้างอิง: National Sleep Foundation Sleep Duration Recommendations (2015)</div>
+      </div>
+
+      <!-- สารอาหารรอง -->
+      <div class="card">
+        <h2>สารอาหารสำคัญที่ควรได้รับต่อวัน</h2>
+        <p class="card-desc">ปรับตามอายุและเพศของคุณ</p>
+        <div class="micro-grid" id="micro-grid"></div>
+        <div class="source-note">อ้างอิง: Dietary Reference Intakes (DRI) — National Academies of Medicine, WHO/FAO</div>
+      </div>
+
+      <!-- แนะนำอาหาร -->
+      <div class="card">
+        <h2>อาหารที่แนะนำตามเป้าหมาย</h2>
+        <div id="food-recommend"></div>
       </div>
 
     </div>
