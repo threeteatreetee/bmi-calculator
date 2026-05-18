@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คำนวณ BMR · TDEE · BMI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>คำนวณ BMR / TDEE / BMI</h1>
+
+    <div class="card">
+      <h2>ข้อมูลของคุณ</h2>
+
+      <div class="form-group">
+        <label>เพศ</label>
+        <div class="radio-group">
+          <label class="radio-label">
+            <input type="radio" name="gender" value="male" checked /> ชาย
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="gender" value="female" /> หญิง
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="age">อายุ (ปี)</label>
+        <input type="number" id="age" placeholder="เช่น 25" min="1" max="120" />
+      </div>
+
+      <div class="form-group">
+        <label for="height">ส่วนสูง (ซม.)</label>
+        <input type="number" id="height" placeholder="เช่น 170" min="50" max="250" />
+      </div>
+
+      <div class="form-group">
+        <label for="weight">น้ำหนัก (กก.)</label>
+        <input type="number" id="weight" placeholder="เช่น 65" min="10" max="300" />
+      </div>
+
+      <div class="form-group">
+        <label for="activity">ระดับกิจกรรม</label>
+        <select id="activity">
+          <option value="1.2">ไม่ค่อยออกกำลังกาย (นั่งทำงานทั้งวัน)</option>
+          <option value="1.375">ออกกำลังกายเบา 1–3 วัน/สัปดาห์</option>
+          <option value="1.55" selected>ออกกำลังกายปานกลาง 3–5 วัน/สัปดาห์</option>
+          <option value="1.725">ออกกำลังกายหนัก 6–7 วัน/สัปดาห์</option>
+          <option value="1.9">นักกีฬา / งานหนักมาก</option>
+        </select>
+      </div>
+
+      <button onclick="calculate()">คำนวณ</button>
+    </div>
+
+    <div class="results" id="results" style="display:none;">
+
+      <div class="result-card bmi-card">
+        <div class="result-label">BMI</div>
+        <div class="result-value" id="bmi-value">—</div>
+        <div class="result-sub" id="bmi-status">—</div>
+      </div>
+
+      <div class="result-card bmr-card">
+        <div class="result-label">BMR</div>
+        <div class="result-value" id="bmr-value">—</div>
+        <div class="result-sub">แคลอรีที่ร่างกายใช้ขณะพัก</div>
+      </div>
+
+      <div class="result-card tdee-card">
+        <div class="result-label">TDEE</div>
+        <div class="result-value" id="tdee-value">—</div>
+        <div class="result-sub">แคลอรีที่ควรกินต่อวัน</div>
+      </div>
+
+      <div class="card goal-card">
+        <h2>เป้าหมาย (แคลอรีต่อวัน)</h2>
+        <div class="goal-grid">
+          <div class="goal-item lose">
+            <div class="goal-label">ลดน้ำหนัก</div>
+            <div class="goal-value" id="lose-value">—</div>
+            <div class="goal-sub">TDEE − 500 kcal</div>
+          </div>
+          <div class="goal-item maintain">
+            <div class="goal-label">รักษาน้ำหนัก</div>
+            <div class="goal-value" id="maintain-value">—</div>
+            <div class="goal-sub">= TDEE</div>
+          </div>
+          <div class="goal-item gain">
+            <div class="goal-label">เพิ่มน้ำหนัก</div>
+            <div class="goal-value" id="gain-value">—</div>
+            <div class="goal-sub">TDEE + 500 kcal</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

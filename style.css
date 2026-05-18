@@ -1,0 +1,202 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f0f4f8;
+  color: #2d3748;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #2b6cb0;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin-bottom: 1.2rem;
+  color: #2d3748;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  margin-bottom: 1.2rem;
+}
+
+.form-group {
+  margin-bottom: 1.1rem;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: #4a5568;
+}
+
+input[type="number"],
+select {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid #cbd5e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+  background: #f7fafc;
+}
+
+input[type="number"]:focus,
+select:focus {
+  outline: none;
+  border-color: #4299e1;
+  background: #fff;
+}
+
+.radio-group {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+button {
+  width: 100%;
+  padding: 0.8rem;
+  background: #2b6cb0;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  margin-top: 0.5rem;
+}
+
+button:hover {
+  background: #2c5282;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.results {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+
+.result-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.2rem 1rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.result-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+}
+
+.result-value {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.result-sub {
+  font-size: 0.75rem;
+  color: #718096;
+  margin-top: 0.4rem;
+}
+
+.bmi-card .result-label { color: #6b46c1; }
+.bmi-card .result-value { color: #6b46c1; }
+
+.bmr-card .result-label { color: #2b6cb0; }
+.bmr-card .result-value { color: #2b6cb0; }
+
+.tdee-card .result-label { color: #276749; }
+.tdee-card .result-value { color: #276749; }
+
+.goal-card {
+  grid-column: 1 / -1;
+}
+
+.goal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.goal-item {
+  border-radius: 12px;
+  padding: 1rem 0.8rem;
+  text-align: center;
+}
+
+.goal-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.goal-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.goal-sub {
+  font-size: 0.7rem;
+  margin-top: 0.2rem;
+  opacity: 0.75;
+}
+
+.lose   { background: #fff5f5; color: #c53030; }
+.maintain { background: #f0fff4; color: #276749; }
+.gain   { background: #ebf8ff; color: #2b6cb0; }
+
+.bmi-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-top: 0.3rem;
+}
+
+@media (max-width: 480px) {
+  .results {
+    grid-template-columns: 1fr;
+  }
+  .goal-grid {
+    grid-template-columns: 1fr;
+  }
+}
